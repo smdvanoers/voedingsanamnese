@@ -23,14 +23,56 @@ const analyseBtn = document.getElementById('analyse-btn');
 const mealInput = document.getElementById('meal-input');
 const resultsBody = document.querySelector('#results-table tbody');
 
+// Verbeterde spraakherkenning
+let recognizing = false;
+let recognition;
+
 voiceBtn.addEventListener('click', () => {
-  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-  recognition.lang = 'nl-NL';
-  recognition.start();
-  recognition.onresult = (event) => {
-    mealInput.value += ' ' + event.results[0][0].transcript;
-  };
+  // Controleer browserondersteuning
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    alert("Spraakherkenning wordt niet ondersteund in deze browser. Gebruik bij voorkeur Google Chrome.");
+    return;
+  }
+
+  // Initialiseer slechts één keer
+  if (!recognition) {
+    recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'nl-NL';
+    recognition.continuous = true;      // blijft luisteren
+    recognition.interimResults = false;  // alleen definitieve resultaten
+
+    recognition.onresult = (event) => {
+      let transcript = "";
+      for (let i = event.resultIndex; i < event.results.length; ++i) {
+        transcript += event.results[i][0].transcript + " ";
+      }
+      mealInput.value += " " + transcript.trim();
+    };
+
+    recognition.onerror = (event) => {
+      console.error("Spraakherkenningsfout:", event.error);
+      voiceBtn.textContent = "🎙️ Spreek in";
+      recognizing = false;
+    };
+
+    recognition.onend = () => {
+      voiceBtn.textContent = "🎙️ Spreek in";
+      recognizing = false;
+    };
+  }
+
+  // Start/stop toggle
+  if (recognizing) {
+    recognition.stop();
+    voiceBtn.textContent = "🎙️ Spreek in";
+    recognizing = false;
+  } else {
+    recognition.start();
+    voiceBtn.textContent = "🎧 Luistert... klik opnieuw om te stoppen";
+    recognizing = true;
+  }
 });
+
 
 // Tekstanalyse: eenvoudige matching met NEVO-tabel
 analyseBtn.addEventListener('click', () => {
