@@ -1,0 +1,23 @@
+[
+  {
+    "Voedingsstofgroep|Component group|Nutrient-code|Voedingsstof|Component|Eenheid/Unit": "Energie en macronutriënten|Energy and macronutrients|ENERCJ| Energie kJ| Energy kJ |kJ"
+  },
+  {
+    "Voedingsstofgroep|Component group|Nutrient-code|Voedingsstof|Component|Eenheid/Unit": "Energie en macronutriënten|Energy and macronutrients|ENERCC| Energie kcal | Energy kcal |kcal"
+  },
+  {
+    "Voedingsstofgroep|Component group|Nutrient-code|Voedingsstof|Component|Eenheid/Unit": "Energie en macronutriënten|Energy and macronutrients|WATER| Water totaal| Water total|g"
+  },
+  {
+    "Voedingsstofgroep|Component group|Nutrient-code|Voedingsstof|Component|Eenheid/Unit": "Energie en macronutriënten|Energy and macronutrients|PROT| Eiwit totaal| Protein total|g"
+  },
+  {
+    "Voedingsstofgroep|Component group|Nutrient-code|Voedingsstof|Component|Eenheid/Unit": "Energie en macronutriënten|Energy and macronutrients|FAT| Vet totaal| Fat total|g"
+  },
+  {
+    "Voedingsstofgroep|Component group|Nutrient-code|Voedingsstof|Component|Eenheid/Unit": "Energie en macronutriënten|Energy and macronutrients|CHO| Koolhydraten beschikbaar| Carbohydrate available|g"
+  },
+  {
+    "Voedingsstofgroep|Component group|Nutrient-code|Voedingsstof|Component|Eenheid/Unit": "Energie en macronutriënten|Energy and macronutrients|FIBT| Voedingsvezel totaal| Fibre dietary total|g"
+  }
+]
