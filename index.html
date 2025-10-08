@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voedingsanamnese</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Voedingsanamnese</h1>
+  </header>
+
+  <main>
+    <section id="loader">
+      <p>NEVO-tabel wordt geladen… even geduld aub ⏳</p>
+    </section>
+
+    <section id="app" class="hidden">
+      <section id="input-section">
+        <textarea id="meal-input" placeholder="Vertel wat je hebt gegeten..."></textarea>
+        <div class="buttons">
+          <button id="voice-btn">🎙️ Spreek in</button>
+          <button id="analyse-btn">Analyseer</button>
+        </div>
+      </section>
+
+      <section id="results-section">
+        <h2>Resultaten</h2>
+        <table id="results-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Hoeveelheid (g/ml)</th>
+              <th>Energie (kcal)</th>
+              <th>Eiwit (g)</th>
+              <th>Vezel (g)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <td><strong>Totaal</strong></td>
+              <td></td>
+              <td id="total-kcal">0</td>
+              <td id="total-protein">0</td>
+              <td id="total-fiber">0</td>
+            </tr>
+          </tfoot>
+        </table>
+        <button id="export-btn">Exporteer resultaten</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
